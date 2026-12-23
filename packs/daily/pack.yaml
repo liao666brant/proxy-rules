@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://bowel.dev/packs/schema.json
 format: 1
 id: daily
-version: 1.0.0
+version: 1.0.1
 names:
   zh: 日常
   en: Daily
@@ -26,7 +26,19 @@ services:
       zh: GitHub
       en: GitHub
     domains:
-      - geo:github
+      - github.com
+      - githubusercontent.com
+      - githubassets.com
+      - github.io
+      - github.dev
+      - github.blog
+      - github.community
+      - githubapp.com
+      - githubstatus.com
+      - githubnext.com
+      - gh.io
+      - git.io
+      - octocaptcha.com
   - id: google
     names:
       zh: Google

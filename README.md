@@ -105,4 +105,4 @@ rules:
 
 - 修改规则时同步更新 `rules/*.yaml` 和 `packs/*/pack.yaml`。
 - Bowel 分组包仅在 `version` 递增时触发已安装客户端更新，修改 `packs/*/pack.yaml` 后需同步提升语义化版本号。
-- 仓库内 `GeoSite` 依赖 `MetaCubeX/meta-rules-dat`（`GITHUB` 分类包含 `npmjs.org`、`npmjs.com`、`ghcr.io`）。
+- 仓库内 `GeoSite` 依赖 `MetaCubeX/meta-rules-dat`；「日常」中的 GitHub 规则采用显式域名后缀，避免 `GEOSITE,github` 将 `npmjs.org`、`npmjs.com`、`ghcr.io` 从「开发」组截走。

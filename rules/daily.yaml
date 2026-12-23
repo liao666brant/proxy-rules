@@ -1,7 +1,20 @@
 # 日常分流规则（X / Twitter、GitHub、Google）
 # 建议排在「AI 服务」「流媒体」「下载」路由组之后，避免截流 Gemini、YouTube 与下载流量
+# GitHub 使用显式域名后缀，避免 GEOSITE,github 将 npmjs.org / ghcr.io 从「开发」组截走
 # 兼容 Bowel（导入规则集）与 mihomo / Clash Meta（behavior: classical, format: yaml）
 payload:
   - GEOSITE,twitter
-  - GEOSITE,github
+  - DOMAIN-SUFFIX,github.com
+  - DOMAIN-SUFFIX,githubusercontent.com
+  - DOMAIN-SUFFIX,githubassets.com
+  - DOMAIN-SUFFIX,github.io
+  - DOMAIN-SUFFIX,github.dev
+  - DOMAIN-SUFFIX,github.blog
+  - DOMAIN-SUFFIX,github.community
+  - DOMAIN-SUFFIX,githubapp.com
+  - DOMAIN-SUFFIX,githubstatus.com
+  - DOMAIN-SUFFIX,githubnext.com
+  - DOMAIN-SUFFIX,gh.io
+  - DOMAIN-SUFFIX,git.io
+  - DOMAIN-SUFFIX,octocaptcha.com
   - GEOSITE,google
