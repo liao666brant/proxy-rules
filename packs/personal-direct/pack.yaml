@@ -1,17 +1,23 @@
 # yaml-language-server: $schema=https://bowel.dev/packs/schema.json
 format: 1
 id: personal-direct
-version: 1.0.0
+version: 1.0.1
 names:
   zh: 个人直连
   en: Personal Direct
 notes:
-  zh: 个人补充自用的直连域名规则（导入后归入直连组）
-  en: Personal direct routing domains (routed to direct group)
+  zh: 个人补充自用的直连域名与 Windows 进程规则（导入后归入直连组）
+  en: Personal direct routing domains and Windows apps (routed to direct group)
 author: liao666brant
 homepage: https://github.com/liao666brant/proxy-rules
 domains:
   - syspetro.com
   - zeron.sh
+apps:
+  windows:
+    - hexhub-backend.exe
+    - HexHub.exe
+    - 8uftp.exe
+    - DingTalk.exe
 policy:
   group: direct

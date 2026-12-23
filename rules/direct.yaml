@@ -3,3 +3,7 @@
 payload:
   - DOMAIN-SUFFIX,syspetro.com
   - DOMAIN-SUFFIX,zeron.sh
+  - PROCESS-NAME,hexhub-backend.exe
+  - PROCESS-NAME,HexHub.exe
+  - PROCESS-NAME,8uftp.exe
+  - PROCESS-NAME,DingTalk.exe
