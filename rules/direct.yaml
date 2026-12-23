@@ -1,0 +1,5 @@
+# 个人补充自用直连规则
+# 兼容 Bowel（导入规则集并指向「直连」）与 mihomo / Clash Meta（behavior: classical, format: yaml）
+payload:
+  - DOMAIN-SUFFIX,syspetro.com
+  - DOMAIN-SUFFIX,zeron.sh

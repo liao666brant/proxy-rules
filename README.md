@@ -1,24 +1,39 @@
 # proxy-rules
 
-维护通用分流规则，同时提供 **Bowel 原生分组包**（`packs/`）和 **mihomo / Clash Meta 通用规则集**（`rules/`）。不包含节点信息、订阅地址或私人直连规则。
+维护分流规则，同时提供 **Bowel 原生分组包 / 服务包**（`packs/`）和 **mihomo / Clash Meta 通用规则集**（`rules/`）。不包含节点信息或订阅地址。
 
 ## 目录结构
 
 - `packs/download/pack.yaml`：Bowel「下载」分组包（GitHub 发行版下载 + 海外主流云盘）
 - `packs/daily/pack.yaml`：Bowel「日常」分组包（X / Twitter、GitHub、Google）
+- `packs/personal-direct/pack.yaml`：Bowel「个人直连」服务包（个人补充自用直连域名，导入后自动归入「直连」组）
 - `rules/download.yaml`：「下载」通用规则集（`behavior: classical`，`format: yaml`）
 - `rules/daily.yaml`：「日常」通用规则集（`behavior: classical`，`format: yaml`）
+- `rules/direct.yaml`：「个人直连」通用规则集（`behavior: classical`，`format: yaml`）
 
 ## Bowel 导入方式
 
-### 1. 导入分组包（推荐）
+### 1. 导入分组包 / 服务包（推荐）
 
-打开 Bowel → **路由组** → **导入服务包** → **从链接**，分别导入：
+打开 Bowel → **路由组** → **导入服务包** → **从链接**，分别复制以下链接导入：
 
-- 下载分组包：
-  `https://raw.githubusercontent.com/liao666brant/proxy-rules/main/packs/download/pack.yaml`
-- 日常分组包：
-  `https://raw.githubusercontent.com/liao666brant/proxy-rules/main/packs/daily/pack.yaml`
+**下载分组包**
+
+```text
+https://raw.githubusercontent.com/liao666brant/proxy-rules/main/packs/download/pack.yaml
+```
+
+**日常分组包**
+
+```text
+https://raw.githubusercontent.com/liao666brant/proxy-rules/main/packs/daily/pack.yaml
+```
+
+**个人直连服务包**（自动归入内置「直连」组）
+
+```text
+https://raw.githubusercontent.com/liao666brant/proxy-rules/main/packs/personal-direct/pack.yaml
+```
 
 推荐分组顺序（自上而下匹配）：
 
@@ -32,12 +47,25 @@
 
 ### 2. 导入规则集
 
-也可在 Bowel 中直接通过链接导入通用规则集：
+也可在 Bowel 中直接复制以下链接导入通用规则集：
 
-- 下载规则集：
-  `https://raw.githubusercontent.com/liao666brant/proxy-rules/main/rules/download.yaml`
-- 日常规则集：
-  `https://raw.githubusercontent.com/liao666brant/proxy-rules/main/rules/daily.yaml`
+**下载规则集**
+
+```text
+https://raw.githubusercontent.com/liao666brant/proxy-rules/main/rules/download.yaml
+```
+
+**日常规则集**
+
+```text
+https://raw.githubusercontent.com/liao666brant/proxy-rules/main/rules/daily.yaml
+```
+
+**个人直连规则集**（导入后指向「直连」组）
+
+```text
+https://raw.githubusercontent.com/liao666brant/proxy-rules/main/rules/direct.yaml
+```
 
 ## mihomo / Clash Meta 配置示例
 
@@ -59,9 +87,18 @@ rule-providers:
     path: ./ruleset/daily.yaml
     interval: 86400
 
+  personal-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/liao666brant/proxy-rules/main/rules/direct.yaml
+    path: ./ruleset/direct.yaml
+    interval: 86400
+
 rules:
   - RULE-SET,download,下载
   - RULE-SET,daily,日常
+  - RULE-SET,personal-direct,DIRECT
 ```
 
 ## 维护说明
