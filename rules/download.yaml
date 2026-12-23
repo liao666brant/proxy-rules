@@ -1,0 +1,18 @@
+# 下载分流规则（GitHub 发行版下载 + 海外主流云盘）
+# 兼容 Bowel（导入规则集）与 mihomo / Clash Meta（behavior: classical, format: yaml）
+payload:
+  # GitHub 发行版与源码归档下载
+  - DOMAIN,release-assets.githubusercontent.com
+  - DOMAIN,objects.githubusercontent.com
+  - DOMAIN,github-releases.githubusercontent.com
+  - DOMAIN,codeload.github.com
+  - DOMAIN-KEYWORD,github-production-release-asset
+
+  # 海外主流云盘下载
+  - DOMAIN,drive.google.com
+  - DOMAIN,drive.usercontent.google.com
+  - DOMAIN-KEYWORD,-docs.googleusercontent.com
+  - GEOSITE,onedrive
+  - GEOSITE,dropbox
+  - GEOSITE,mega
+  - DOMAIN-SUFFIX,mediafire.com

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+format: 1
+id: download
+version: 1.0.0
+names:
+  zh: 下载
+  en: Download
+notes:
+  zh: GitHub 发行版下载与海外主流云盘下载（建议排在日常与开发组之前，策略设为按下载速度自动选路）
+  en: GitHub release assets and overseas cloud drive downloads
+author: liao666brant
+homepage: https://github.com/liao666brant/proxy-rules
+group:
+  names:
+    zh: 下载
+    en: Download
+services:
+  - id: github-releases
+    names:
+      zh: GitHub 发行版下载
+      en: GitHub Releases
+    domains:
+      - full:release-assets.githubusercontent.com
+      - full:objects.githubusercontent.com
+      - full:github-releases.githubusercontent.com
+      - full:codeload.github.com
+      - keyword:github-production-release-asset
+  - id: cloud-drives
+    names:
+      zh: 海外云盘下载
+      en: Cloud Drives
+    domains:
+      - full:drive.google.com
+      - full:drive.usercontent.google.com
+      - keyword:-docs.googleusercontent.com
+      - geo:onedrive
+      - geo:dropbox
+      - geo:mega
+      - mediafire.com

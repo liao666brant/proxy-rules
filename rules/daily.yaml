@@ -1,0 +1,7 @@
+# 日常分流规则（X / Twitter、GitHub、Google）
+# 建议排在「AI 服务」「流媒体」「下载」路由组之后，避免截流 Gemini、YouTube 与下载流量
+# 兼容 Bowel（导入规则集）与 mihomo / Clash Meta（behavior: classical, format: yaml）
+payload:
+  - GEOSITE,twitter
+  - GEOSITE,github
+  - GEOSITE,google

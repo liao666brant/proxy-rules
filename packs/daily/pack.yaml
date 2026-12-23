@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+format: 1
+id: daily
+version: 1.0.0
+names:
+  zh: 日常
+  en: Daily
+notes:
+  zh: X / Twitter、GitHub 与 Google 日常访问（建议排在 AI 服务、流媒体与下载组之后）
+  en: Daily browsing for X / Twitter, GitHub, and Google
+author: liao666brant
+homepage: https://github.com/liao666brant/proxy-rules
+group:
+  names:
+    zh: 日常
+    en: Daily
+services:
+  - id: twitter
+    names:
+      zh: X / Twitter
+      en: X / Twitter
+    domains:
+      - geo:twitter
+  - id: github
+    names:
+      zh: GitHub
+      en: GitHub
+    domains:
+      - geo:github
+  - id: google
+    names:
+      zh: Google
+      en: Google
+    domains:
+      - geo:google
